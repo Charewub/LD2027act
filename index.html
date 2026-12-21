@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>L&D PROJECT 2027 - Shape Our Learning Future.</title>
+  <title>ONLINE QUESTIONNAIRE - L&D Project 2027</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
   <style>
     * {
       box-sizing: border-box;
@@ -16,193 +16,249 @@
 
     body {
       font-family: 'Plus Jakarta Sans', 'Noto Sans Thai', sans-serif;
-      background-color: #f3f6f9;
+      background:
+        radial-gradient(circle at 85% 95%, rgba(0, 194, 203, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 10% 100%, rgba(0, 168, 198, 0.28) 0%, transparent 50%),
+        linear-gradient(155deg, #041d30 0%, #031320 55%, #06283e 100%);
       color: #0f2942;
-      line-height: 1.5;
-      padding: 40px 20px 60px;
+      min-height: 100vh;
+      padding: 44px 20px 64px;
       display: flex;
       justify-content: center;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* เส้นแสงพื้นหลังด้านล่างสไตล์ล้ำสมัย */
+    body::after {
+      content: '';
+      position: fixed;
+      bottom: -40px;
+      left: -10%;
+      width: 120%;
+      height: 110px;
+      background: linear-gradient(90deg, rgba(0, 212, 224, 0.35), rgba(0, 130, 180, 0.05) 60%, rgba(0, 212, 224, 0.25));
+      filter: blur(28px);
+      pointer-events: none;
+      z-index: 0;
     }
 
     .container {
       width: 100%;
-      max-width: 560px;
+      max-width: 920px;
+      position: relative;
+      z-index: 1;
     }
 
     /* Header */
     .header {
-      margin-bottom: 28px;
-    }
-
-    .eyebrow {
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: #5c7080;
-      text-transform: uppercase;
-      margin-bottom: 8px;
+      margin-bottom: 32px;
     }
 
     h1 {
-      font-size: 38px;
+      font-size: clamp(28px, 5vw, 44px);
       font-weight: 800;
+      letter-spacing: 0.03em;
+      color: #ffffff;
+      text-transform: uppercase;
       line-height: 1.15;
-      color: #06213e;
-      margin-bottom: 12px;
-      letter-spacing: -0.02em;
     }
 
-    .subtitle {
-      font-size: 16px;
-      color: #5c7080;
-      font-weight: 400;
+    .accent-bar {
+      width: 84px;
+      height: 5px;
+      background-color: #f4b41a;
+      border-radius: 99px;
+      margin-top: 12px;
     }
 
-    /* Feedback Cards */
+    /* Grid Layout: Q1 & Q2 ด้านบนคู่กัน, Q3 เต็มความกว้างด้านล่าง */
+    .questions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .card.full-width {
+      grid-column: 1 / -1;
+    }
+
+    @media (max-width: 720px) {
+      .questions-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Card Style */
     .card {
       background: #ffffff;
-      border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 20px;
-      box-shadow: 0 4px 12px rgba(15, 41, 66, 0.04);
-      border: 1px solid #e6ecf1;
-      border-left: 5px solid transparent;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .card:focus-within {
-      box-shadow: 0 8px 20px rgba(15, 41, 66, 0.08);
+      transform: translateY(-2px);
+      box-shadow: 0 16px 38px rgba(0, 194, 203, 0.22);
     }
 
-    .card.start { border-left-color: #0f764a; }
-    .card.stop { border-left-color: #b4232c; }
-    .card.continue { border-left-color: #164ea6; }
-
+    /* Card Header Bar */
     .card-header {
+      padding: 13px 22px;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: #062033;
+      position: relative;
       display: flex;
       align-items: center;
-      gap: 14px;
-      margin-bottom: 16px;
     }
 
-    .icon-box {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+    .card.teal .card-header {
+      background: linear-gradient(90deg, #f3f7f9 0%, #c8f0f2 55%, #37cdd4 100%);
     }
 
-    .start .icon-box { background-color: #e6f6ef; color: #0f764a; }
-    .stop .icon-box { background-color: #fdeced; color: #b4232c; }
-    .continue .icon-box { background-color: #ebf2ff; color: #164ea6; }
+    .card.slate .card-header {
+      background: linear-gradient(90deg, #f3f6f8 0%, #d4e2ea 55%, #95b5c7 100%);
+    }
 
-    .card-title-group {
+    /* Card Body */
+    .card-body {
+      padding: 20px 22px 22px;
       display: flex;
       flex-direction: column;
+      flex: 1;
     }
 
-    .card-title {
+    .q-en {
       font-size: 16px;
       font-weight: 700;
-      letter-spacing: 0.02em;
+      font-style: italic;
+      color: #0a1f30;
+      line-height: 1.4;
+      margin-bottom: 12px;
     }
 
-    .start .card-title { color: #0f764a; }
-    .stop .card-title { color: #b4232c; }
-    .continue .card-title { color: #164ea6; }
-
-    .card-desc {
-      font-size: 13.5px;
-      color: #5c7080;
+    .q-th {
+      font-size: 14px;
+      color: #2c4356;
+      line-height: 1.6;
+      margin-bottom: 16px;
     }
 
     textarea {
       width: 100%;
-      min-height: 96px;
-      padding: 14px;
-      border: 1px solid #d5dfe7;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 15px;
+      min-height: 105px;
+      padding: 13px 14px;
+      border: 1.5px solid #d0dce5;
+      border-radius: 12px;
+      background-color: #f7fafc;
+      font-family: 'Noto Sans Thai', 'Plus Jakarta Sans', sans-serif;
+      font-size: 14.5px;
       color: #0f2942;
       resize: vertical;
       outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      margin-top: auto;
+      transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
     }
 
     textarea::placeholder {
-      color: #9aaaba;
+      color: #8fa3b3;
     }
 
-    .start textarea:focus { border-color: #0f764a; box-shadow: 0 0 0 3px rgba(15, 118, 74, 0.12); }
-    .stop textarea:focus { border-color: #b4232c; box-shadow: 0 0 0 3px rgba(180, 35, 44, 0.12); }
-    .continue textarea:focus { border-color: #164ea6; box-shadow: 0 0 0 3px rgba(22, 78, 166, 0.12); }
+    .card.teal textarea:focus {
+      background-color: #ffffff;
+      border-color: #00a8b5;
+      box-shadow: 0 0 0 3px rgba(0, 168, 181, 0.16);
+    }
+
+    .card.slate textarea:focus {
+      background-color: #ffffff;
+      border-color: #5b8299;
+      box-shadow: 0 0 0 3px rgba(91, 130, 153, 0.18);
+    }
 
     /* Footer Note & Submit */
+    .form-footer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      margin-top: 8px;
+    }
+
     .note {
       font-size: 13.5px;
-      color: #5c7080;
-      margin: 20px 0 24px;
+      color: #b7ccd9;
+      text-align: center;
       line-height: 1.6;
     }
 
     .submit-btn {
       width: 100%;
-      padding: 16px 24px;
-      background-color: #0f2942;
+      max-width: 360px;
+      padding: 16px 28px;
+      background: linear-gradient(90deg, #00b8c4 0%, #008ca8 100%);
       color: #ffffff;
       border: none;
-      border-radius: 10px;
+      border-radius: 12px;
       font-family: inherit;
       font-size: 16px;
-      font-weight: 600;
+      font-weight: 700;
+      letter-spacing: 0.02em;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      transition: background-color 0.2s, transform 0.1s;
+      box-shadow: 0 8px 24px rgba(0, 184, 196, 0.35);
+      transition: transform 0.15s ease, filter 0.2s ease;
     }
 
     .submit-btn:hover:not(:disabled) {
-      background-color: #173a5e;
+      filter: brightness(1.08);
+      transform: translateY(-1px);
     }
 
     .submit-btn:active:not(:disabled) {
-      transform: scale(0.99);
+      transform: scale(0.98);
     }
 
     .submit-btn:disabled {
-      background-color: #7c90a3;
+      background: #4e6b7c;
+      box-shadow: none;
       cursor: not-allowed;
     }
 
     /* Status Alert */
     .status-msg {
       display: none;
-      margin-top: 16px;
-      padding: 14px 16px;
+      width: 100%;
+      max-width: 520px;
+      margin-top: 4px;
+      padding: 14px 18px;
       border-radius: 10px;
       font-size: 14.5px;
-      font-weight: 500;
+      font-weight: 600;
       text-align: center;
     }
 
     .status-msg.success {
       display: block;
-      background-color: #e6f6ef;
-      color: #0f764a;
-      border: 1px solid #b8e6d1;
+      background-color: rgba(16, 185, 129, 0.18);
+      color: #a7f3d0;
+      border: 1px solid rgba(52, 211, 153, 0.45);
     }
 
     .status-msg.error {
       display: block;
-      background-color: #fdeced;
-      color: #b4232c;
-      border: 1px solid #f5c2c6;
+      background-color: rgba(239, 68, 68, 0.18);
+      color: #fecaca;
+      border: 1px solid rgba(248, 113, 113, 0.45);
     }
   </style>
 </head>
@@ -210,70 +266,54 @@
 
   <div class="container">
     <header class="header">
-      <div class="eyebrow">L&amp;D PROJECT 2027</div>
-      <h1>Shape Our<br>Learning Future.</h1>
-      <p class="subtitle">ร่วมออกแบบโครงการพัฒนาพนักงานไปด้วยกัน</p>
+      <h1>ONLINE QUESTIONNAIRE</h1>
+      <div class="accent-bar"></div>
     </header>
 
     <form id="feedbackForm">
-      <!-- START -->
-      <div class="card start">
-        <div class="card-header">
-          <div class="icon-box">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="5 3 19 12 5 21 5 3"></polygon>
-            </svg>
-          </div>
-          <div class="card-title-group">
-            <span class="card-title">START</span>
-            <span class="card-desc">สิ่งที่อยากให้ L&amp;D เริ่มทำ</span>
+      <div class="questions-grid">
+        <!-- QUESTION 1 — START -->
+        <div class="card teal">
+          <div class="card-header">QUESTION 1 — START</div>
+          <div class="card-body">
+            <p class="q-en">What should L&amp;D START doing in 2027 that we are not doing enough today?</p>
+            <p class="q-th">ปี 2027 เราควรเริ่มทำอะไรใหม่ หรือทำอะไรให้มากขึ้น เพื่อให้ L&amp;D สร้างคุณค่าและตอบโจทย์ธุรกิจได้อย่างเต็มที่?</p>
+            <textarea id="startInput" placeholder="พิมพ์ความคิดเห็นของคุณที่นี่..."></textarea>
           </div>
         </div>
-        <textarea id="startInput" placeholder="พิมพ์ความคิดเห็นของคุณที่นี่..."></textarea>
-      </div>
 
-      <!-- STOP -->
-      <div class="card stop">
-        <div class="card-header">
-          <div class="icon-box">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
-            </svg>
-          </div>
-          <div class="card-title-group">
-            <span class="card-title">STOP</span>
-            <span class="card-desc">สิ่งที่อยากให้ L&amp;D หยุดหรือลดลง</span>
+        <!-- QUESTION 2 — STOP -->
+        <div class="card slate">
+          <div class="card-header">QUESTION 2 — STOP</div>
+          <div class="card-body">
+            <p class="q-en">What should L&amp;D STOP doing because it no longer creates enough value?</p>
+            <p class="q-th">มีอะไรบ้างที่ L&amp;D ควรหยุดทำ เพราะสำคัญน้อยลงแล้ว และไม่ช่วยสร้างประโยชน์หรือใช้ทรัพยากรแต่ไม่ได้สร้างคุณค่าที่คุ้มค่า?</p>
+            <textarea id="stopInput" placeholder="พิมพ์ความคิดเห็นของคุณที่นี่..."></textarea>
           </div>
         </div>
-        <textarea id="stopInput" placeholder="พิมพ์ความคิดเห็นของคุณที่นี่..."></textarea>
-      </div>
 
-      <!-- CONTINUE -->
-      <div class="card continue">
-        <div class="card-header">
-          <div class="icon-box">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path>
-              <path d="M21 3v5h-5"></path>
-            </svg>
-          </div>
-          <div class="card-title-group">
-            <span class="card-title">CONTINUE</span>
-            <span class="card-desc">สิ่งที่อยากให้ L&amp;D ทำต่อไป</span>
+        <!-- QUESTION 3 — CONTINUE -->
+        <div class="card teal full-width">
+          <div class="card-header">QUESTION 3 — CONTINUE</div>
+          <div class="card-body">
+            <p class="q-en">What should L&amp;D CONTINUE doing because it genuinely works and creates value?</p>
+            <p class="q-th">มีอะไรบ้างที่ L&amp;D ทำได้ดีอยู่แล้ว และควรรักษา ต่อยอด หรือขยายผลให้เกิดประโยชน์มากขึ้น?</p>
+            <textarea id="continueInput" placeholder="พิมพ์ความคิดเห็นของคุณที่นี่..."></textarea>
           </div>
         </div>
-        <textarea id="continueInput" placeholder="พิมพ์ความคิดเห็นของคุณที่นี่..."></textarea>
       </div>
 
-      <p class="note">
-        ตอบอย่างน้อย 1 ช่อง · ไม่ระบุชื่อ ข้อมูลส่วนบุคคล หรือข้อมูลลับ เพราะคำตอบนี้เปิดให้ผู้อื่นเข้าถึงได้
-      </p>
+      <div class="form-footer">
+        <p class="note">
+          ตอบอย่างน้อย 1 ช่อง · ไม่ระบุชื่อ ข้อมูลส่วนบุคคล หรือข้อมูลลับ เพราะคำตอบนี้เปิดให้ผู้อื่นเข้าถึงได้
+        </p>
 
-      <button type="submit" id="submitBtn" class="submit-btn">
-        Submit Feedback &rarr;
-      </button>
+        <button type="submit" id="submitBtn" class="submit-btn">
+          Submit Feedback &rarr;
+        </button>
 
-      <div id="statusMsg" class="status-msg"></div>
+        <div id="statusMsg" class="status-msg"></div>
+      </div>
     </form>
   </div>
 
@@ -285,7 +325,7 @@
     // ========================================================
     // 👇 นำค่า Config จาก Firebase Console มาวางแทนที่ตรงนี้ 👇
     // ========================================================
-  const firebaseConfig = {
+const firebaseConfig = {
   apiKey: "AIzaSyAiiMWcHEVG7VuPS0STu219Ykv7ZcN8vfY",
   authDomain: "ldstartstopconti.firebaseapp.com",
   projectId: "ldstartstopconti",
@@ -318,13 +358,11 @@
       const stopVal = stopInput.value.trim();
       const continueVal = continueInput.value.trim();
 
-      // ตรวจสอบว่าตอบอย่างน้อย 1 ช่อง
       if (!startVal && !stopVal && !continueVal) {
         showMessage('กรุณาตอบคำถามอย่างน้อย 1 ช่องก่อนกดส่งครับ', 'error');
         return;
       }
 
-      // ปิดปุ่มชั่วคราวขณะส่งข้อมูล
       submitBtn.disabled = true;
       submitBtn.innerHTML = 'กำลังส่งข้อมูล...';
       statusMsg.style.display = 'none';
